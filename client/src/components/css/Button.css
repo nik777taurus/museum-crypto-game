@@ -1,0 +1,33 @@
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border-radius: 50px;
+  font-family: "Halvar Breitschrift CY", sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  width: 100%;
+}
+.btn--primary {
+  background-color: #00D1FF;
+  color: #11151C;
+}
+.btn--primary:hover:not(:disabled) {
+  background-color: #00A3C7;
+}
+.btn--primary:disabled {
+  background-color: #A0AAB5;
+  cursor: not-allowed;
+}
+.btn--outline {
+  background-color: transparent;
+  border: 1px solid #FFFFFF;
+  color: #FFFFFF;
+}
+.btn--outline:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.1);
+}/*# sourceMappingURL=Button.css.map */

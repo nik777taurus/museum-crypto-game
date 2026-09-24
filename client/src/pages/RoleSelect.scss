@@ -1,0 +1,111 @@
+@use '../styles/variables' as *;
+
+.role-select {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: $spacing-lg;
+  background-color: $color-bg-dark;
+
+  &__header {
+    margin-bottom: $spacing-xl;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: $spacing-sm;
+    line-height: 1.2;
+    color: $color-primary;
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    color: $color-text-muted;
+    line-height: 1.4;
+  }
+
+  &__options {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+    justify-content: center;
+  }
+
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    padding: $spacing-sm;
+    border: 2px solid transparent;
+    border-radius: $radius-lg;
+    background-color: $color-bg-card;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+
+    &:hover {
+      border-color: rgba(0, 209, 255, 0.4);
+    }
+
+    &--active {
+      border-color: $color-primary;
+      animation: pulse-card 2s ease-in-out infinite;
+
+      .role-select__label {
+        background-color: $color-primary;
+        color: $color-bg-dark;
+        border-color: $color-primary;
+      }
+    }
+  }
+
+  &__image-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: $radius-md;
+    overflow: hidden;
+    background-color: #0a0e14;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__label {
+    padding: $spacing-sm $spacing-md;
+    border: 1px solid $color-text-muted;
+    border-radius: $radius-md;
+    text-align: center;
+    font-size: 16px;
+    color: $color-text-main;
+    transition: background-color 0.3s ease, color 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  &__footer {
+    display: flex;
+    gap: $spacing-md;
+    margin-top: $spacing-xl;
+  }
+}
+
+@keyframes pulse-card {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 209, 255, 0.6),
+      0 0 20px rgba(0, 209, 255, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 0 4px rgba(0, 209, 255, 0),
+      0 0 30px rgba(0, 209, 255, 0.6);
+  }
+}

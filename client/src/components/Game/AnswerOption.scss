@@ -1,0 +1,44 @@
+@use '../../styles/variables' as *;
+
+.answer-option {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border: 1px solid $color-text-muted;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &__letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid $color-text-muted;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    min-width: 32px;
+  }
+
+  &__text {
+    font-size: 16px;
+  }
+
+  &--selected {
+    border-color: $color-primary;
+    background-color: rgba(0, 209, 255, 0.1);
+
+    .answer-option__letter {
+      border-color: $color-primary;
+      background-color: $color-primary;
+      color: $color-bg-dark;
+    }
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

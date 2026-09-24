@@ -1,0 +1,119 @@
+@use '../styles/variables' as *;
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: $spacing-lg;
+  background-color: $color-bg-dark;
+
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: bold;
+    color: $color-primary;
+    line-height: 1.2;
+  }
+
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__section {
+    padding: $spacing-md;
+    border-radius: $radius-md;
+    border: 1px solid;
+
+    &--strengths {
+      border-color: $color-success;
+      background-color: rgba(0, 255, 0, 0.05);
+
+      .profile__section-title {
+        color: $color-success;
+      }
+
+      .profile__badge {
+        color: $color-success;
+      }
+    }
+
+    &--risks {
+      border-color: $color-danger;
+      background-color: rgba(255, 0, 0, 0.05);
+
+      .profile__section-title {
+        color: $color-danger;
+      }
+
+      .profile__badge {
+        color: $color-danger;
+      }
+    }
+  }
+
+  &__section-header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
+
+  &__badge {
+    flex-shrink: 0;
+    display: block;
+  }
+
+  &__section-title {
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  &__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-sm;
+    font-size: 14px;
+    line-height: 1.4;
+
+    &--green .profile__icon {
+      color: $color-success;
+    }
+
+    &--red .profile__icon {
+      color: $color-danger;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  &__text {
+    color: $color-text-main;
+  }
+
+  &__footer {
+    display: flex;
+    gap: $spacing-md;
+    margin-top: auto;
+  }
+}

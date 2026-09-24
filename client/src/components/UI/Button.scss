@@ -1,0 +1,40 @@
+@use '../../styles/variables' as *;
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-pill;
+  font-family: $font-main;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  width: 100%;
+
+  &--primary {
+    background-color: $color-primary;
+    color: $color-bg-dark;
+
+    &:hover:not(:disabled) {
+      background-color: $color-primary-hover;
+    }
+
+    &:disabled {
+      background-color: $color-text-muted;
+      cursor: not-allowed;
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    border: 1px solid $color-text-main;
+    color: $color-text-main;
+
+    &:hover:not(:disabled) {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+}

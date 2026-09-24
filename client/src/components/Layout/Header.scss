@@ -1,0 +1,33 @@
+@use '../../styles/variables' as *;
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md $spacing-lg $spacing-sm;
+  background-color: $color-bg-dark;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+
+  &__logo {
+    height: 26px;
+    width: auto;
+    display: block;
+
+    &--bastion {
+      height: 22px;
+    }
+  }
+
+  &--compact {
+    padding: $spacing-sm $spacing-lg;
+
+    .app-header__logo {
+      height: 22px;
+
+      &--bastion {
+        height: 18px;
+      }
+    }
+  }
+}

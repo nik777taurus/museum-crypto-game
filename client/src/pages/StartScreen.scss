@@ -1,0 +1,67 @@
+@use '../styles/variables' as *;
+
+.start-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: $spacing-lg;
+  background: radial-gradient(circle at top right, #1a2a3a, $color-bg-dark);
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__logo {
+    height: 32px;
+    width: auto;
+
+    &--bastion {
+      height: 28px;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    font-size: 16px;
+    color: $color-primary;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__subtitle {
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.1;
+    margin-bottom: $spacing-md;
+  }
+
+  &__desc {
+    font-size: 18px;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__robot {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+}

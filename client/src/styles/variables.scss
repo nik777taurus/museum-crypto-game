@@ -1,0 +1,28 @@
+// ===== Цвета =====
+$color-bg-dark: #11151C; // Основной фон страницы
+$color-bg-card: #1C222B; // Фон карточек
+$color-primary: #00D1FF; // Голубой — акценты, кнопки
+$color-primary-hover: #00A3C7; // Голубой — hover
+$color-secondary: #2C3E50; // Тёмно-синий — пройденные шаги, второстепенные элементы
+$color-success: #00FF00; // Зелёный — верный ответ
+$color-warning: #FFA500; // Оранжевый — частично верный
+$color-danger: #FF0000; // Красный — неверный ответ
+$color-text-main: #FFFFFF; // Основной текст
+$color-text-muted: #A0AAB5; // Второстепенный текст
+
+// ===== Типографика =====
+$font-main: 'Halvar Breitschrift CY', sans-serif;
+
+// ===== Отступы =====
+$spacing-xs: 8px;
+$spacing-sm: 12px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// ===== Скругления =====
+$radius-sm: 8px;
+$radius-md: 16px;
+$radius-lg: 24px;
+$radius-pill: 50px;

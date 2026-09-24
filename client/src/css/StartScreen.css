@@ -1,0 +1,55 @@
+.start-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  background: radial-gradient(circle at top right, #1a2a3a, #11151C);
+}
+.start-screen__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.start-screen__logo {
+  height: 32px;
+  width: auto;
+}
+.start-screen__logo--bastion {
+  height: 28px;
+}
+.start-screen__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.start-screen__title {
+  font-size: 16px;
+  color: #00D1FF;
+  margin-bottom: 8px;
+}
+.start-screen__subtitle {
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.start-screen__desc {
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+.start-screen__robot {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.start-screen__robot img {
+  max-width: 100%;
+  height: auto;
+}
+.start-screen__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}/*# sourceMappingURL=StartScreen.css.map */
