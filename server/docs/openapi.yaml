@@ -1,0 +1,373 @@
+openapi: 3.0.3
+info:
+  title: Museum Crypto Game API
+  description: API интерактивной игры Музея криптографии
+  version: 1.0.0
+
+servers:
+  - url: /api
+    description: Same origin (works through nginx and directly)
+
+tags:
+  - name: Game
+  - name: Stats
+  - name: Health
+
+paths:
+  /questions:
+    get:
+      tags: [Game]
+      summary: Список вопросов
+      parameters:
+        - name: role
+          in: query
+          schema:
+            type: string
+            enum: [study, work]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Question'
+
+  /questions/{level}:
+    get:
+      tags: [Game]
+      summary: Вопрос по уровню
+      parameters:
+        - name: level
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 10
+        - name: role
+          in: query
+          schema:
+            type: string
+            enum: [study, work]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Question'
+        '404':
+          description: Вопрос не найден
+
+  /check-answer:
+    post:
+      tags: [Game]
+      summary: Проверка ответа
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [questionId, answerId]
+              properties:
+                questionId:
+                  type: integer
+                answerId:
+                  type: string
+                  enum: [A, B, C]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnswerFeedback'
+
+  /calculate-result:
+    post:
+      tags: [Game]
+      summary: Подсчёт итогового результата
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answers]
+              properties:
+                answers:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      questionId:
+                        type: integer
+                      answerId:
+                        type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+
+  /profile:
+    post:
+      tags: [Game]
+      summary: Профиль цифровой безопасности
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                answers:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      questionId:
+                        type: integer
+                      answerId:
+                        type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  strengths:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ProfileItem'
+                  risks:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ProfileItem'
+
+  /sessions:
+    post:
+      tags: [Stats]
+      summary: Сохранить результат прохождения
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sessionId, role, startedAt, score, answers]
+              properties:
+                sessionId:
+                  type: string
+                role:
+                  type: string
+                  enum: [study, work]
+                startedAt:
+                  type: string
+                  format: date-time
+                score:
+                  type: integer
+                answers:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      questionId:
+                        type: integer
+                      answerId:
+                        type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  id:
+                    type: integer
+
+  /stats:
+    get:
+      tags: [Stats]
+      summary: Сводная статистика
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Stats'
+
+  /health:
+    get:
+      tags: [Health]
+      summary: Health-check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  timestamp:
+                    type: string
+                    format: date-time
+
+components:
+  schemas:
+    Question:
+      type: object
+      properties:
+        id:
+          type: integer
+        level:
+          type: integer
+        role:
+          type: string
+          enum: [study, work, any]
+        title:
+          type: string
+        situation:
+          type: string
+        question:
+          type: string
+        situationImage:
+          type: string
+        questionImage:
+          type: string
+        iconId:
+          type: string
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/Answer'
+
+    Answer:
+      type: object
+      properties:
+        id:
+          type: string
+          enum: [A, B, C]
+        text:
+          type: string
+        score:
+          type: integer
+        status:
+          type: string
+          enum: [correct, partial, incorrect]
+
+    AnswerFeedback:
+      type: object
+      properties:
+        score:
+          type: integer
+        status:
+          type: string
+          enum: [correct, partial, incorrect]
+        feedback:
+          type: string
+        robotState:
+          type: string
+          enum: [happy, thinking, sad]
+
+    Result:
+      type: object
+      properties:
+        score:
+          type: integer
+        status:
+          type: string
+        color:
+          type: string
+        promocode:
+          type: string
+          nullable: true
+
+    ProfileItem:
+      type: object
+      properties:
+        id:
+          type: string
+        text:
+          type: string
+        iconId:
+          type: string
+
+    Stats:
+      type: object
+      properties:
+        total:
+          type: integer
+        byRole:
+          type: array
+          items:
+            type: object
+            properties:
+              role:
+                type: string
+              count:
+                type: integer
+        byDate:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+              count:
+                type: integer
+        avgScore:
+          type: number
+        scoreDistribution:
+          type: object
+          properties:
+            excellent:
+              type: integer
+            good:
+              type: integer
+            satisfactory:
+              type: integer
+            poor:
+              type: integer
+        frequentErrors:
+          type: array
+          items:
+            type: object
+            properties:
+              questionId:
+                type: integer
+              answerId:
+                type: string
+              count:
+                type: integer
+        recentSessions:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+              session_id:
+                type: string
+              role:
+                type: string
+              score:
+                type: integer
+              started_at:
+                type: string
+              finished_at:
+                type: string

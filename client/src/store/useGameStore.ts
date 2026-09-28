@@ -14,6 +14,8 @@ interface GameState {
   role: Role | null;
   currentLevel: number;
   answers: Record<number, AnswerRecord>;
+  sessionId: string;
+  startedAt: string;
 
   setRole: (role: Role) => void;
   submitAnswer: (
@@ -25,16 +27,25 @@ interface GameState {
   resetGame: () => void;
 }
 
-const initialState = {
+const generateSessionId = (): string => {
+  return (
+    Date.now().toString(36) +
+    Math.random().toString(36).substring(2, 10)
+  );
+};
+
+const createInitialState = () => ({
   role: null,
   currentLevel: 1,
   answers: {} as Record<number, AnswerRecord>,
-};
+  sessionId: generateSessionId(),
+  startedAt: new Date().toISOString(),
+});
 
 export const useGameStore = create<GameState>()(
   persist(
     (set) => ({
-      ...initialState,
+      ...createInitialState(),
 
       setRole: (role) => set({ role }),
 
@@ -47,7 +58,7 @@ export const useGameStore = create<GameState>()(
           currentLevel: level >= 10 ? 10 : level + 1,
         })),
 
-      resetGame: () => set(initialState),
+      resetGame: () => set(createInitialState()),
     }),
     {
       name: 'museum-crypto-game',
@@ -57,13 +68,9 @@ export const useGameStore = create<GameState>()(
         role: state.role,
         currentLevel: state.currentLevel,
         answers: state.answers,
+        sessionId: state.sessionId,
+        startedAt: state.startedAt,
       }),
-      migrate: (persistedState: any, version: number) => {
-        if (version === 0) {
-          return initialState;
-        }
-        return persistedState as GameState;
-      },
     }
   )
 );

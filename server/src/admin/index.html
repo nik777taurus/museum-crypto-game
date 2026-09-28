@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Статистика — Маршрут цифрового дня</title>
+  <style>
+    :root {
+      --bg: #11151c;
+      --card: #1c222b;
+      --primary: #00d1ff;
+      --success: #00ff00;
+      --warning: #ffa500;
+      --danger: #ff0000;
+      --text: #ffffff;
+      --muted: #a0aab5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 32px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card__label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .card__value {
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .card__value--green {
+      color: var(--success);
+    }
+
+    .card__value--orange {
+      color: var(--warning);
+    }
+
+    .card__value--red {
+      color: var(--danger);
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 12px;
+      color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge--study {
+      background: rgba(0, 209, 255, 0.15);
+      color: var(--primary);
+    }
+
+    .badge--work {
+      background: rgba(255, 165, 0, 0.15);
+      color: var(--warning);
+    }
+
+    .refresh {
+      color: var(--primary);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Статистика приложения</h1>
+  <p class="subtitle">
+    Обновлено: <span id="updated">—</span> · <span class="refresh" onclick="load()">обновить</span>
+  </p>
+
+  <div class="grid" id="summary"></div>
+
+  <h2>Распределение по ролям</h2>
+  <table id="rolesTable">
+    <thead>
+      <tr>
+        <th>Роль</th>
+        <th>Количество прохождений</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Распределение по результатам</h2>
+  <table id="scoreTable">
+    <thead>
+      <tr>
+        <th>Категория</th>
+        <th>Количество</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Прохождения по дням (последние 30 дней)</h2>
+  <table id="datesTable">
+    <thead>
+      <tr>
+        <th>Дата</th>
+        <th>Количество</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Наиболее частые ошибки (топ-20)</h2>
+  <table id="errorsTable">
+    <thead>
+      <tr>
+        <th>ID вопроса</th>
+        <th>Ответ</th>
+        <th>Количество ошибок</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Последние 50 прохождений</h2>
+  <table id="sessionsTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Роль</th>
+        <th>Балл</th>
+        <th>Начало</th>
+        <th>Окончание</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const token = new URLSearchParams(location.search).get('token') || '';
+
+    async function load() {
+      try {
+        const res = await fetch(`/api/stats?token=${token}`);
+        const data = await res.json();
+
+        document.getElementById('updated').textContent = new Date().toLocaleString('ru-RU');
+
+        // Summary
+        document.getElementById('summary').innerHTML = `
+            <div class="card">
+              <div class="card__label">Всего прохождений</div>
+              <div class="card__value">${data.total}</div>
+            </div>
+            <div class="card">
+              <div class="card__label">Средний балл</div>
+              <div class="card__value">${data.avgScore}</div>
+            </div>
+            <div class="card">
+              <div class="card__label">Отличных (85–100)</div>
+              <div class="card__value card__value--green">${data.scoreDistribution.excellent || 0}</div>
+            </div>
+            <div class="card">
+              <div class="card__label">Хороших (60–84)</div>
+              <div class="card__value">${data.scoreDistribution.good || 0}</div>
+            </div>
+            <div class="card">
+              <div class="card__label">Удовлетворительных (40–59)</div>
+              <div class="card__value card__value--orange">${data.scoreDistribution.satisfactory || 0}</div>
+            </div>
+            <div class="card">
+              <div class="card__label">Низких (0–39)</div>
+              <div class="card__value card__value--red">${data.scoreDistribution.poor || 0}</div>
+            </div>
+          `;
+
+        // Roles
+        const rolesBody = document.querySelector('#rolesTable tbody');
+        rolesBody.innerHTML = data.byRole
+          .map(
+            (r) =>
+              `<tr><td><span class="badge badge--${r.role}">${r.role === 'study' ? 'Учусь' : 'Работаю'}</span></td><td>${r.count}</td></tr>`
+          )
+          .join('');
+
+        // Score distribution
+        const scoreBody = document.querySelector('#scoreTable tbody');
+        scoreBody.innerHTML = `
+            <tr><td>Отличный (85–100)</td><td>${data.scoreDistribution.excellent || 0}</td></tr>
+            <tr><td>Хороший (60–84)</td><td>${data.scoreDistribution.good || 0}</td></tr>
+            <tr><td>Удовлетворительный (40–59)</td><td>${data.scoreDistribution.satisfactory || 0}</td></tr>
+            <tr><td>Низкий (0–39)</td><td>${data.scoreDistribution.poor || 0}</td></tr>
+          `;
+
+        // Dates
+        const datesBody = document.querySelector('#datesTable tbody');
+        datesBody.innerHTML = data.byDate
+          .map((d) => `<tr><td>${d.date}</td><td>${d.count}</td></tr>`)
+          .join('');
+
+        // Errors
+        const errorsBody = document.querySelector('#errorsTable tbody');
+        errorsBody.innerHTML = data.frequentErrors
+          .map(
+            (e) =>
+              `<tr><td>${e.questionId}</td><td>${e.answerId}</td><td>${e.count}</td></tr>`
+          )
+          .join('');
+
+        // Sessions
+        const sessionsBody = document.querySelector('#sessionsTable tbody');
+        sessionsBody.innerHTML = data.recentSessions
+          .map(
+            (s) =>
+              `<tr>
+                  <td>${s.id}</td>
+                  <td><span class="badge badge--${s.role}">${s.role === 'study' ? 'Учусь' : 'Работаю'}</span></td>
+                  <td>${s.score}</td>
+                  <td>${new Date(s.started_at).toLocaleString('ru-RU')}</td>
+                  <td>${new Date(s.finished_at).toLocaleString('ru-RU')}</td>
+                </tr>`
+          )
+          .join('');
+      } catch (err) {
+        alert('Ошибка загрузки статистики: ' + err.message);
+      }
+    }
+
+    load();
+    setInterval(load, 30000); // автообновление каждые 30 сек
+  </script>
+</body>
+
+</html>

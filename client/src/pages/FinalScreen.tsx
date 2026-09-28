@@ -40,25 +40,32 @@ const getFinalConfig = (score: number): FinalConfig => {
   };
 };
 
+const DEFAULT_PROMOCODE = 'SAFE 2026';
+
 export const FinalScreen: React.FC = () => {
   const navigate = useNavigate();
   const { resetGame } = useGameStore();
 
-  const [promocode, setPromocode] = useState<string>('SAFE 2026');
+  const [promocode, setPromocode] = useState<string>('');
   const [score, setScore] = useState<number>(0);
+  const [isCompleted, setIsCompleted] = useState(false);
   const [config, setConfig] = useState<FinalConfig>(getFinalConfig(0));
 
   useEffect(() => {
-    const savedCode = sessionStorage.getItem('promocode');
-    if (savedCode && savedCode.trim().length > 0) {
-      setPromocode(savedCode);
-    }
-
     const savedScore = sessionStorage.getItem('score');
+    const savedCode = sessionStorage.getItem('promocode');
+
     if (savedScore) {
       const num = parseInt(savedScore, 10);
       setScore(num);
       setConfig(getFinalConfig(num));
+      setIsCompleted(true);
+
+      if (savedCode && savedCode.trim().length > 0) {
+        setPromocode(savedCode);
+      } else {
+        setPromocode(DEFAULT_PROMOCODE);
+      }
     }
   }, []);
 
@@ -96,10 +103,44 @@ export const FinalScreen: React.FC = () => {
     navigate('/');
   };
 
+  // ============================================================
+  // Сценарий 1: игра не пройдена — показываем заглушку
+  // ============================================================
+  if (!isCompleted) {
+    return (
+      <div className="final-screen final-screen--locked">
+        <motion.div
+          className="final-screen__locked-content"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <img
+            src="/images/robot/robot-help.png"
+            alt="Робот"
+            className="final-screen__locked-robot"
+          />
+          <h1 className="final-screen__locked-title">
+            Промокод пока недоступен
+          </h1>
+          <p className="final-screen__locked-text">
+            Пройди игру до конца, чтобы получить промокод на выставку Музея
+            криптографии «Ключ к доверию. Безопасность в эпоху высоких
+            технологий»
+          </p>
+          <Button variant="primary" onClick={() => navigate('/')}>
+            Начать игру
+          </Button>
+        </motion.div>
+      </div>
+    );
+  }
+
+  // ============================================================
+  // Сценарий 2: игра пройдена — полный экран с промокодом
+  // ============================================================
   return (
-    <div
-      className="final-screen"
-      style={{ '--result-color': config.color } as React.CSSProperties}>
+    <div className="final-screen">
       <motion.header
         className="final-screen__header"
         initial={{ opacity: 0, y: -20 }}

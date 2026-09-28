@@ -83,7 +83,9 @@ export const StartScreen: React.FC = () => {
         <Button variant="primary" onClick={() => navigate('/role')}>
           Начать игру
         </Button>
-        <Button variant="outline">Как играть</Button>
+        <Button variant="outline" onClick={() => navigate('/rules')}>
+          Как играть
+        </Button>
       </motion.div>
     </div>
   );

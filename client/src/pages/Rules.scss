@@ -1,0 +1,190 @@
+@use '../styles/variables' as *;
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: $spacing-lg;
+  background-color: $color-bg-dark;
+  gap: $spacing-lg;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+
+  &__title {
+    font-size: 26px;
+    font-weight: bold;
+    color: $color-primary;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+    color: $color-text-main;
+  }
+
+  &__slider {
+    display: flex;
+    gap: $spacing-md;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: $spacing-sm;
+    margin: $spacing-lg;
+    padding-left: $spacing-lg;
+    padding-right: $spacing-lg;
+
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__card {
+    flex: 0 0 auto;
+    width: 200px;
+    scroll-snap-align: start;
+    padding: $spacing-md;
+    background-color: $color-bg-card;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: $radius-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    position: relative;
+  }
+
+  &__card-number {
+    position: absolute;
+    top: $spacing-sm;
+    left: $spacing-sm;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: rgba(0, 209, 255, 0.15);
+    border: 1.5px solid $color-primary;
+    color: $color-primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  &__card-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin-top: 8px;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__card-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: $color-text-main;
+    line-height: 1.3;
+  }
+
+  &__card-description {
+    font-size: 13px;
+    line-height: 1.4;
+    color: $color-text-muted;
+  }
+
+  &__bonus {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-md;
+    padding: $spacing-md;
+    border: 1px solid $color-primary;
+    border-radius: $radius-lg;
+    background-color: rgba(0, 209, 255, 0.05);
+  }
+
+  &__bonus-icon-wrapper {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: rgba(0, 209, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__bonus-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  &__bonus-text {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+  }
+
+  &__bonus-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: $color-text-main;
+  }
+
+  &__bonus-description {
+    font-size: 12px;
+    line-height: 1.5;
+    color: $color-text-muted;
+  }
+
+  &__robot-block {
+    display: flex;
+    align-items: flex-end;
+    gap: $spacing-sm;
+    margin-top: auto;
+  }
+
+  &__robot-bubble {
+    position: relative;
+    flex: 1;
+    padding: $spacing-sm $spacing-md;
+    border: 1.5px solid $color-primary;
+    border-radius: $radius-md;
+    background-color: rgba(0, 209, 255, 0.05);
+
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: 18px;
+      right: -8px;
+      width: 12px;
+      height: 12px;
+      background-color: rgba(0, 209, 255, 0.05);
+      border-right: 1.5px solid $color-primary;
+      border-bottom: 1.5px solid $color-primary;
+      transform: rotate(-45deg);
+    }
+  }
+
+  &__robot-text {
+    font-size: 12px;
+    line-height: 1.4;
+    color: $color-text-main;
+    margin: 0;
+  }
+
+  &__robot-image {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  &__footer {
+    padding-top: $spacing-xs;
+  }
+}

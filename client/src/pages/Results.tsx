@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useGameStore } from '../store/useGameStore';
 import { Button } from '../components/UI/Button';
 import { CircularProgress } from '../components/UI/CircularProgress';
-import { postCalculateResult } from '../api';
+import { postCalculateResult, saveSession } from '../api';
 import { SpeechBubble } from '../components/UI/SpeechBubble';
 import './Results.scss';
 
@@ -64,17 +64,33 @@ const getResultConfig = (score: number): ResultConfig => {
 };
 
 export const Results: React.FC = () => {
-  const { answers } = useGameStore();
+  const { answers, sessionId, startedAt, role } = useGameStore();
   const [result, setResult] = useState<ResultData | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     postCalculateResult(answers).then((res) => {
       setResult(res.data);
+
       if (res.data.promocode) {
         sessionStorage.setItem('promocode', res.data.promocode);
       }
       sessionStorage.setItem('score', String(res.data.score));
+
+      const answersArray = Object.values(answers).map((a) => ({
+        questionId: a.questionId,
+        answerId: a.answerId,
+      }));
+
+      saveSession({
+        sessionId,
+        role: role || 'study',
+        startedAt,
+        score: res.data.score,
+        answers: answersArray,
+      }).catch((err) =>
+        console.error('Не удалось сохранить сессию:', err)
+      );
     });
   }, [answers]);
 

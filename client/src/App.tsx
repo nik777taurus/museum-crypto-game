@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import { Header } from './components/Layout/Header';
 import { PageTransition } from './components/Layout/PageTransition';
 import { StartScreen } from './pages/StartScreen';
+import { Rules } from './pages/Rules';
 import { RoleSelect } from './pages/RoleSelect';
 import { LevelMap } from './pages/LevelMap';
 import { Gameplay } from './pages/Gameplay';
@@ -26,6 +27,14 @@ const AppContent = () => {
             element={
               <PageTransition>
                 <StartScreen />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/rules"
+            element={
+              <PageTransition>
+                <Rules />
               </PageTransition>
             }
           />

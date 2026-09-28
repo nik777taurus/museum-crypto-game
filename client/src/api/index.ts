@@ -4,7 +4,7 @@ import type { AnswerRecord } from '../store/useGameStore';
 export type Role = 'study' | 'work';
 
 export const api = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: '/api',
 });
 
 export const fetchQuestionByLevel = (level: number, role: Role) =>
@@ -24,3 +24,17 @@ export const postCalculateResult = (answers: Record<number, AnswerRecord>) =>
 
 export const postProfile = (answers: Record<number, AnswerRecord>) =>
   api.post('/profile', { answers: answersToPayload(answers) });
+
+// ===== Статистика =====
+export interface SaveSessionPayload {
+  sessionId: string;
+  role: Role;
+  startedAt: string;
+  score: number;
+  answers: Array<{ questionId: number; answerId: string }>;
+}
+
+export const saveSession = (payload: SaveSessionPayload) =>
+  api.post('/sessions', payload);
+
+export const fetchStats = () => api.get('/stats');
