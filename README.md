@@ -2,6 +2,12 @@
 
 Интерактивная игра Музея криптографии по цифровой безопасности. Проводит игрока через 10 повседневных ситуаций, оценивает индекс цифровой безопасности и выдаёт персональные рекомендации.
 
+## Демо
+
+- Фронтенд (Vercel): [https://museum-crypto-game.vercel.app](https://museum-crypto-game.vercel.app)
+- API (Render): [https://museum-crypto-server.onrender.com/api-docs](https://museum-crypto-server.onrender.com/api-docs)
+- Админка: [https://museum-crypto-game.vercel.app/admin?token=museum-admin-2026](https://museum-crypto-game.vercel.app/admin?token=museum-admin-2026)
+
 ## Быстрый старт
 
 ### Через Docker (рекомендуется)
@@ -68,6 +74,12 @@ museum-crypto-game/
 - Node.js 20 LTS
 - npm 10+
 - Docker 24+ (для продакшена)
+
+## Примечания
+
+- **Render Free Tier**: сервер засыпает после 15 минут простоя, пробуждение ~1 минута. При первом открытии демо может быть задержка.
+- **SQLite на Render**: файловая система эфемерна — статистика и изменения сценариев теряются при засыпании/пробуждении. Демо сохраняет данные только в рамках сессии.
+- **CORS**: сервер разрешает все источники (`app.use(cors())`), фронтенд Vercel проксирует `/api`, `/admin`, `/api-docs` через `client/vercel.json`.
 
 ## Лицензия
 
