@@ -5,12 +5,28 @@
       "destination": "https://museum-crypto-server.onrender.com/api/$1"
     },
     {
+      "source": "/admin",
+      "destination": "https://museum-crypto-server.onrender.com/admin"
+    },
+    {
       "source": "/admin/(.*)",
       "destination": "https://museum-crypto-server.onrender.com/admin/$1"
     },
     {
       "source": "/health",
       "destination": "https://museum-crypto-server.onrender.com/health"
+    },
+    {
+      "source": "/api-docs",
+      "destination": "https://museum-crypto-server.onrender.com/api-docs"
+    },
+    {
+      "source": "/api-docs/(.*)",
+      "destination": "https://museum-crypto-server.onrender.com/api-docs/$1"
+    },
+    {
+      "source": "/api-docs.json",
+      "destination": "https://museum-crypto-server.onrender.com/api-docs.json"
     },
     { "source": "/(.*)", "destination": "/index.html" }
   ]

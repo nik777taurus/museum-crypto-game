@@ -29,6 +29,7 @@
 
   &__slider {
     display: flex;
+    min-height: max-content;
     gap: $spacing-md;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
