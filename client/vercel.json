@@ -2,15 +2,15 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://museum-crypto-server-xxxx.onrender.com/api/$1"
+      "destination": "https://museum-crypto-server.onrender.com/api/$1"
     },
     {
       "source": "/admin/(.*)",
-      "destination": "https://museum-crypto-server-xxxx.onrender.com/admin/$1"
+      "destination": "https://museum-crypto-server.onrender.com/admin/$1"
     },
     {
       "source": "/health",
-      "destination": "https://museum-crypto-server-xxxx.onrender.com/health"
+      "destination": "https://museum-crypto-server.onrender.com/health"
     },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
