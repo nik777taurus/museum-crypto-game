@@ -8,6 +8,13 @@
 - API (Render): [https://museum-crypto-server.onrender.com/api-docs](https://museum-crypto-server.onrender.com/api-docs)
 - Админка: [https://museum-crypto-game.vercel.app/admin?token=museum-admin-2026](https://museum-crypto-game.vercel.app/admin?token=museum-admin-2026)
 
+## Материалы
+
+- [Макет в Figma](https://www.figma.com/design/mCmIeuJ0mh4EBwZWM6OaMe/Museum?node-id=0-1)
+- [Бриф Музея криптографии](https://docs.google.com/document/d/16-V4E5MRpZKJ1pskg3rA0LbIAzLeSs6O/edit)
+- [Брендбук](./docs/brandbook.pdf)
+- [Презентация защиты проекта](./docs/presentation.pdf)
+
 ## Быстрый старт
 
 ### Через Docker (рекомендуется)
